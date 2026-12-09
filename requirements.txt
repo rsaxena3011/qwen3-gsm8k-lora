@@ -1,19 +1,16 @@
 # Version floors for the Kaggle T4 runs. These are ranges, not
 # exact pins: the exact installed versions are recorded in the
 # run log after each run, and the log is the truth.
-# Exception: torch and torchvision are pinned to Kaggle's own
-# preinstalled pair. The Dec 9 smoke run proved the old torch
-# range (2.5 to 2.7) downgrades torch to 2.6.0 while Kaggle's
-# torchvision 0.26.0 needs torch 2.11.0, which breaks the
-# transformers import before any model loads.
-torch==2.11.0
-torchvision==0.26.0
-# Kaggle preinstalls torch but NOT its nvidia-nccl-cu13 wheel,
-# so torch 2.11.0 falls back to Kaggle's older system libnccl,
-# which lacks ncclCommWindowRegister and breaks `import torch`.
-# Installing the wheel explicitly fixes the import; run_all.sh
-# also puts its lib dir first on LD_LIBRARY_PATH.
-nvidia-nccl-cu13>=2.27
+# Exception: torch and torchvision are pinned to the 2.6 pair
+# the project was designed for. Torch 2.11 is BANNED on Kaggle:
+# its libtorch_cuda needs ncclCommWindowRegister/Deregister,
+# and neither Kaggle's system libnccl nor the pip NCCL 2.28.9
+# wheel provides both, so `import torch` dies three different
+# ways (Dec 9: torchvision mismatch, then Register, then
+# Deregister). Torch 2.6.0 already proved it imports on this
+# image; only torchvision was wrong, and 0.21.0 is its match.
+torch==2.6.0
+torchvision==0.21.0
 transformers>=4.48,<4.50
 peft>=0.14,<0.15
 bitsandbytes>=0.45,<0.46

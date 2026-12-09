@@ -107,12 +107,13 @@ logged separately.
 - Out of memory: record the memory numbers first, then stop.
   Do not quietly shrink the model or the batch.
 - `import torch` fails with `undefined symbol:
-  ncclCommWindowRegister`: Kaggle's system NCCL is too old
-  for torch 2.11. Fix is in the repo, not the notebook:
-  requirements.txt installs nvidia-nccl-cu13 and run_all.sh
-  puts its lib dir first on LD_LIBRARY_PATH. Pull the fix,
-  re-run setup, then smoke. Do not pin torch back down to
-  2.6 to dodge it; that reopens the torchvision mismatch.
+  ncclCommWindowRegister` or `ncclCommWindowDeregister`:
+  torch 2.11 needs NCCL window symbols this Kaggle image
+  cannot provide (system libnccl too old, pip NCCL 2.28.9
+  lacks Deregister). Do NOT chase newer NCCL wheels. The
+  fix is in the repo: torch is pinned to 2.6.0 with its
+  matching torchvision 0.21.0, the pair the project was
+  designed for. Pull, re-run setup, then smoke.
 - Session timeout: download whatever checkpoints exist, then
   resume as described in Block 3.
 - A metric looks wrong: check the predictions.jsonl file

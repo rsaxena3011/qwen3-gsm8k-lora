@@ -26,17 +26,6 @@ set -euo pipefail
 shopt -s nullglob
 cd "$(dirname "$0")/.."
 
-# Kaggle's system NCCL is too old for torch 2.11: it lacks
-# ncclCommWindowRegister, so `import torch` fails even though
-# the pip NCCL wheel is installed. Put the pip NCCL lib dir
-# first on the loader path before any python step runs, so the
-# newer libnccl wins over /lib/x86_64-linux-gnu/libnccl.so.2.
-# No-op when the wheel is not installed (local CPU runs).
-nccl_lib="$(python -c "import sysconfig; print(sysconfig.get_paths()['purelib'] + '/nvidia/nccl/lib')" 2>/dev/null || true)"
-if [ -n "${nccl_lib:-}" ] && [ -d "$nccl_lib" ]; then
-  export LD_LIBRARY_PATH="$nccl_lib:${LD_LIBRARY_PATH:-}"
-fi
-
 usage() {
   echo "usage: bash kaggle/run_all.sh <setup|smoke|baseline|train|pick|eval|variance> [seed|run_dir]"
   echo "  train takes an optional seed (default 42); each seed writes to its own run dir."
@@ -56,7 +45,12 @@ adapter="${ADAPTER:-runs/picked_adapter}"
 
 case "$step" in
   setup)
-    pip install -q -r requirements.txt
+    # The CUDA builds of torch 2.6.0 / torchvision 0.21.0 live
+    # on the PyTorch cu126 index, not PyPI (PyPI only carries
+    # CPU builds for these versions). Without this index pip
+    # installs CPU torch and the smoke test has no GPU.
+    pip install -q -r requirements.txt \
+      --extra-index-url https://download.pytorch.org/whl/cu126
     python src/prepare_data.py --data-dir data
     python -m unittest discover tests
     ;;
