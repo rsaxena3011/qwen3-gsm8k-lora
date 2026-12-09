@@ -1,0 +1,1 @@
+{"accuracy":0.0,"adapter":null,"base_model":"Qwen/Qwen3-1.7B","ci_high":0.0,"ci_low":0.0,"correct":0,"eval_file":"data/test.jsonl","eval_rows":1319,"extraction_failures":1319,"few_shot":0,"few_shot_questions":[],"gpu":"Tesla T4","incorrect":1319,"limit":null,"max_new_tokens":256,"mode":"base","seed":42,"temperature":0.0}
