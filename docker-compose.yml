@@ -1,0 +1,31 @@
+services:
+  eval:
+    build: .
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    environment:
+      - HF_HOME=/root/.cache/huggingface
+    volumes:
+      - ./runs:/app/runs
+      - ./outputs:/app/outputs
+      - hf-cache:/root/.cache/huggingface
+    # 32-example quick check on the picked adapter.
+    # Run with `docker compose run eval` (GPU is reserved above).
+    # Full 1,319-problem eval: run evaluate.py directly, see docs/RUNBOOK.md.
+    command:
+      - --mode
+      - adapter
+      - --adapter
+      - runs/picked_adapter
+      - --eval-file
+      - data/eval_sample_32.jsonl
+      - --output-dir
+      - outputs/eval_sample_32
+
+volumes:
+  hf-cache:

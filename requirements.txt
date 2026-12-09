@@ -1,0 +1,9 @@
+# Version floors for the Kaggle T4 runs. These are ranges, not
+# exact pins: the exact installed versions are recorded in the
+# run log after each run, and the log is the truth.
+torch>=2.5,<2.7
+transformers>=4.48,<4.50
+peft>=0.14,<0.15
+bitsandbytes>=0.45,<0.46
+accelerate>=1.2,<1.4
+pyyaml>=6.0
