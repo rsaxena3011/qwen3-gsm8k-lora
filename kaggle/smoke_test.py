@@ -78,7 +78,11 @@ def main():
     model = AutoModelForCausalLM.from_pretrained(
         BASE_MODEL,
         quantization_config=bnb_config,
-        device_map="auto",
+        # Single-GPU training: pin the whole quantized model to
+        # this GPU. device_map="auto" splits it across devices
+        # and accelerate then refuses to train it ("can't train
+        # a model loaded in 4-bit on a different device").
+        device_map={"": torch.cuda.current_device()},
         trust_remote_code=False,
     )
     model.config.use_cache = False

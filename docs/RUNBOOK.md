@@ -118,6 +118,15 @@ logged separately.
   is older than 4.51.0 and does not know the Qwen3
   architecture. The repo pins transformers 4.51.x for this
   reason. Pull, re-run setup, then smoke.
+- `ValueError: You can't train a model that has been loaded
+  in 8-bit or 4-bit precision on a different device`: the
+  model was loaded with device_map="auto", which splits it
+  across devices, and accelerate refuses to train it. The
+  training paths (src/train.py, kaggle/smoke_test.py) pin
+  the model to one GPU with device_map={"": current
+  device}. The eval-only load in evaluate.py keeps "auto";
+  it never goes through Trainer. Pull, re-run setup, then
+  smoke.
 - Session timeout: download whatever checkpoints exist, then
   resume as described in Block 3.
 - A metric looks wrong: check the predictions.jsonl file
