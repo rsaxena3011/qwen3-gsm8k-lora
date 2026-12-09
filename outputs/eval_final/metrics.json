@@ -1,1 +1,20 @@
-{"accuracy":0.20545868081880211,"adapter":"runs/picked_adapter","base_model":"Qwen/Qwen3-1.7B","ci_high":0.22744503411675512,"ci_low":0.18423047763457165,"correct":271,"eval_file":"data/test.jsonl","eval_rows":1319,"extraction_failures":515,"few_shot":0,"few_shot_questions":[],"gpu":"Tesla T4","incorrect":1048,"limit":null,"max_new_tokens":256,"mode":"adapter","seed":42,"temperature":0.0}
+{
+  "mode": "adapter",
+  "base_model": "Qwen/Qwen3-1.7B",
+  "adapter": "runs/picked_adapter",
+  "eval_file": "data/test.jsonl",
+  "eval_rows": 1319,
+  "limit": null,
+  "few_shot": 0,
+  "few_shot_questions": [],
+  "temperature": 0.0,
+  "seed": 42,
+  "max_new_tokens": 256,
+  "correct": 271,
+  "incorrect": 1048,
+  "accuracy": 0.20545868081880211,
+  "ci_low": 0.18423047763457165,
+  "ci_high": 0.22744503411675512,
+  "extraction_failures": 515,
+  "gpu": "Tesla T4"
+}
