@@ -11,7 +11,12 @@
 # image; only torchvision was wrong, and 0.21.0 is its match.
 torch==2.6.0
 torchvision==0.21.0
-transformers>=4.48,<4.50
+# Qwen3 support landed in transformers 4.51.0. The old floor
+# (4.48) installed 4.49.0, which does not know the 'qwen3'
+# model type at all and dies with KeyError: 'qwen3' before the
+# model loads. 4.51.x is the earliest Qwen3 line, kept narrow
+# on purpose so nothing else in the stack moves with it.
+transformers>=4.51,<4.52
 peft>=0.14,<0.15
 bitsandbytes>=0.45,<0.46
 accelerate>=1.2,<1.4

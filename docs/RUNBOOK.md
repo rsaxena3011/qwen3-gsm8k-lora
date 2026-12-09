@@ -114,6 +114,10 @@ logged separately.
   fix is in the repo: torch is pinned to 2.6.0 with its
   matching torchvision 0.21.0, the pair the project was
   designed for. Pull, re-run setup, then smoke.
+- `KeyError: 'qwen3'` when loading the model: transformers
+  is older than 4.51.0 and does not know the Qwen3
+  architecture. The repo pins transformers 4.51.x for this
+  reason. Pull, re-run setup, then smoke.
 - Session timeout: download whatever checkpoints exist, then
   resume as described in Block 3.
 - A metric looks wrong: check the predictions.jsonl file
