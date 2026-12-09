@@ -8,6 +8,12 @@
 # transformers import before any model loads.
 torch==2.11.0
 torchvision==0.26.0
+# Kaggle preinstalls torch but NOT its nvidia-nccl-cu13 wheel,
+# so torch 2.11.0 falls back to Kaggle's older system libnccl,
+# which lacks ncclCommWindowRegister and breaks `import torch`.
+# Installing the wheel explicitly fixes the import; run_all.sh
+# also puts its lib dir first on LD_LIBRARY_PATH.
+nvidia-nccl-cu13>=2.27
 transformers>=4.48,<4.50
 peft>=0.14,<0.15
 bitsandbytes>=0.45,<0.46
