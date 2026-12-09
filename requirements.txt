@@ -1,7 +1,13 @@
 # Version floors for the Kaggle T4 runs. These are ranges, not
 # exact pins: the exact installed versions are recorded in the
 # run log after each run, and the log is the truth.
-torch>=2.5,<2.7
+# Exception: torch and torchvision are pinned to Kaggle's own
+# preinstalled pair. The Dec 9 smoke run proved the old torch
+# range (2.5 to 2.7) downgrades torch to 2.6.0 while Kaggle's
+# torchvision 0.26.0 needs torch 2.11.0, which breaks the
+# transformers import before any model loads.
+torch==2.11.0
+torchvision==0.26.0
 transformers>=4.48,<4.50
 peft>=0.14,<0.15
 bitsandbytes>=0.45,<0.46
